@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: var(--w-ui);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prose is the one place Oswald gets to relax. */
+p,
+li {
+  font-weight: var(--w-prose);
+  line-height: 1.45;
+}
+
+.app {
+  min-height: 100vh;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+
+.app-header {
+  padding: 1rem 1rem 0.25rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--w-shout);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* The extra 4px on the right is room for every raised block's hard shadow. */
+.app-main {
+  padding: 0 calc(1rem + 4px) 0 1rem;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.75rem 0 1rem;
+}
+
+/* --- tab bar --------------------------------------------------------- */
+
+/*
+ * Full-bleed background and rule, inner row constrained. Capping the fixed
+ * element itself at 680px left its 2px top border stopping dead in mid-air on a
+ * desktop window, which reads as unfinished rather than deliberate.
+ */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tabbar-inner {
+  display: flex;
+  gap: 4px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 6px;
+}
+
+.tab {
+  flex: 1;
+  min-height: var(--tap);
+  padding: 0.5rem 0.2rem;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-btn);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Chrome, not content — this red doesn't count against the one-per-screen rule. */
+.tab.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* --- rest timer ------------------------------------------------------- */
+
+/*
+ * Sits directly on top of the tab bar, on every screen, so looking up last
+ * week's numbers between sets doesn't lose the count. Same full-bleed treatment
+ * as the tab bar below it.
+ */
+.rest-bar {
+  position: fixed;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  background: var(--surface-2);
+  border-top: var(--border);
+}
+
+.app.resting {
+  padding-bottom: 9.5rem;
+}
+
+.rest-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 5px calc(1rem + 4px) 5px 1rem;
+}
+
+.rest-read {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rest-clock {
+  font-size: 24px;
+  font-weight: var(--w-shout);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.rest-what {
+  font-size: 10px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rest-actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.rest-adjust {
+  min-height: var(--tap);
+  min-width: 3rem;
+  padding: 0 0.3rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-btn);
+  text-transform: uppercase;
+}
+
+.rest-adjust:active {
+  transform: var(--press);
+}
+
+.rest-adjust.strong {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Green for "go", not red: rest being over is the good outcome, and the app's
+   red is reserved for the thing you're about to press. */
+.rest-bar.done {
+  background: color-mix(in srgb, var(--good) 14%, var(--surface));
+}
+
+.rest-bar.done .rest-clock {
+  color: var(--good);
+}
+
+/* --- text ------------------------------------------------------------ */
+
+.hint,
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: var(--w-prose);
+  margin: 0.15rem 0 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

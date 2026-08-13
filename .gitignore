@@ -1,0 +1,22 @@
+node_modules
+dist
+screenshots
+*.local
+.DS_Store
+
+# Real training data stays on the machine that produced it. A training log is
+# bodyweight, injuries and where somebody was on which day; the repository ships
+# a generated stand-in instead (scripts/sample-log.mjs → sample-history.json).
+scripts/training-log.mjs
+scripts/gyms-default.mjs
+PLAN.md
+gymapp-history.json
+gymapp-backup-*.json
+ChatExport_*
+
+# Anything the check and screenshot scripts drop in the working directory, plus
+# the usual places a secret ends up by accident.
+shot.png
+*.png
+.env
+.env.*

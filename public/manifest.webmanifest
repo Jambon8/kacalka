@@ -1,0 +1,15 @@
+{
+  "name": "Kaçalka",
+  "short_name": "Kaçalka",
+  "description": "Log workouts, see progress, get told when you stall.",
+  "start_url": ".",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#dcdad3",
+  "theme_color": "#dcdad3",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

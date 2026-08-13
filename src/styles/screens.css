@@ -1,0 +1,753 @@
+/* --- log --------------------------------------------------------------- */
+
+.session-summary {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.move-session {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.75rem;
+}
+
+.move-session label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.move-session input {
+  min-height: var(--tap);
+}
+
+/* The only nag in the app, so it gets the warning stripe. */
+.nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: var(--border);
+  border-left-width: 8px;
+  border-left-color: var(--warn);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.7rem 0.8rem;
+  font-size: 14px;
+  font-weight: var(--w-prose);
+}
+
+.backup-warn {
+  font-size: 14px;
+  font-weight: var(--w-prose);
+  margin: 0.15rem 0 0;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--warn);
+}
+
+/* --- stats ------------------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.tile {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+/* Nested in a card, the shadow would fight the card's own. */
+.card .tile {
+  box-shadow: none;
+  margin-right: 0;
+  background: var(--surface-2);
+}
+
+.tile-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+/* The scoreboard number. Proportional figures — tabular looks loose this big. */
+.tile-value {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: var(--w-shout);
+  letter-spacing: -0.02em;
+}
+
+.card .tile-value {
+  font-size: 34px;
+}
+
+.tile-sub {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: var(--w-prose);
+}
+
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.filter-row select {
+  flex: 1;
+  min-height: var(--tap);
+  font-weight: var(--w-shout);
+}
+
+/*
+ * The window picker. Flat, unshadowed keys: three of these rows on one screen,
+ * each raised, would read as a toolbar competing with the charts — and the chart
+ * is the thing. Selection is a fill, so it survives greyscale and forced colours
+ * without depending on the border alone.
+ */
+.span-row {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Full tap height like every other control: these are pressed with a thumb, in a
+   gym, and a 36px key was small enough that the project's own check caught it. */
+.span-key {
+  min-height: var(--tap);
+  padding: 0.3rem 0.75rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.span-key[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Label, box, unit — the same left-to-right reading as the gym filter above it,
+   so the two rows in this card don't look like different kinds of control. */
+.goal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  font-size: 13px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.goal-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  font-weight: var(--w-shout);
+}
+
+.endpoint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: var(--w-prose);
+}
+
+.endpoint strong {
+  color: var(--ink);
+  font-weight: var(--w-shout);
+}
+
+.chart-tip {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.45rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tip strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: var(--w-shout);
+  text-transform: uppercase;
+}
+
+.table-view summary {
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-btn);
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.4rem 0;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+
+.table-view table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.4rem;
+}
+
+.table-view th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.table-view td {
+  border-top: 1px solid var(--hairline);
+  padding: 0.3rem 0;
+  font-weight: var(--w-ui);
+}
+
+/* --- muscle balance ----------------------------------------------------- */
+
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.balance-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 13px;
+}
+
+.balance-name {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: var(--w-shout);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.balance-track {
+  background: var(--surface-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  height: 14px;
+  overflow: hidden;
+}
+
+.balance-track.lagging {
+  border-color: var(--warn);
+  border-width: 2px;
+}
+
+.balance-fill {
+  background: var(--series-2);
+  height: 100%;
+}
+
+.balance-fill.lagging {
+  background: var(--warn);
+}
+
+.balance-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: var(--w-shout);
+}
+
+/* --- heatmap ------------------------------------------------------------ */
+
+.heatmap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.heat-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+
+/* One hue, light to dark — a sequential ramp, never a rainbow. */
+.heat-1 {
+  background: color-mix(in srgb, var(--series-2) 30%, var(--surface));
+  border-color: var(--series-2);
+}
+
+.heat-2 {
+  background: color-mix(in srgb, var(--series-2) 62%, var(--surface));
+  border-color: var(--series-2);
+}
+
+.heat-3 {
+  background: var(--series-2);
+  border-color: var(--ink);
+}
+
+.heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+/* --- coach --------------------------------------------------------------- */
+
+/*
+ * Status rides the left edge, and the chip pairs a dot with a word — so
+ * severity never depends on hue alone. Red here means the same as red on a
+ * button: act on this.
+ */
+.coach {
+  border-left-width: 8px;
+}
+
+.coach-regression {
+  border-left-color: var(--critical);
+}
+
+.coach-stall,
+.coach-deload,
+.coach-fatigue {
+  border-left-color: var(--warn);
+}
+
+.coach-dropped,
+.coach-staleness,
+.coach-imbalance,
+.coach-more {
+  border-left-color: var(--muted);
+}
+
+.coach-progress {
+  border-left-color: var(--good);
+}
+
+.chip.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chip.kind::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--muted);
+}
+
+.chip.kind-regression::before {
+  background: var(--critical);
+}
+
+.chip.kind-stall::before,
+.chip.kind-deload::before,
+.chip.kind-fatigue::before {
+  background: var(--warn);
+}
+
+.chip.kind-progress::before {
+  background: var(--good);
+}
+
+.actions {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 14px;
+  font-weight: var(--w-prose);
+}
+
+/* Ink, not red: ~15 red numerals per screen was decoration, and red is spent on
+   the thing you press. */
+.actions li::marker {
+  color: var(--muted);
+  font-weight: var(--w-shout);
+}
+
+/*
+ * Coach headings are full sentences, not labels. All-caps condensed destroys
+ * word shape — "BARBELL BENCH PRESS IS STILL WORKING, BUT IT'S BEEN 8 WEEKS" is
+ * the hardest thing in the app to read. Uppercase stays for short labels only.
+ */
+.coach h2 {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 18px;
+}
+
+/* --- settings ------------------------------------------------------------ */
+
+.setting {
+  display: grid;
+  grid-template-columns: 1fr 5.5rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.setting-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: var(--w-shout);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.setting-label small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: var(--w-prose);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.setting input {
+  min-height: var(--tap);
+  text-align: right;
+  font-weight: var(--w-shout);
+}
+
+/* --- routines --------------------------------------------------------- */
+
+.routine-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.routine-label {
+  font-size: 11px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* No shadow: several raised keys in a row read as a toolbar competing with the
+   session below, and the session is the thing. */
+.routine-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  box-shadow: none;
+  padding: 0.5rem 0.7rem;
+}
+
+.routine-chip small {
+  font-size: 11px;
+  font-weight: var(--w-ui);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Box first, then the label — a checkbox is read left to right, unlike the
+   number settings above where the value belongs in a right-hand column. */
+.check-setting {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--tap);
+}
+
+.check-setting input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: var(--accent);
+}
+
+.check-setting > span {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: var(--w-shout);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.check-setting small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: var(--w-prose);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.danger-zone {
+  border-left-width: 8px;
+  border-left-color: var(--critical);
+}
+
+/* --- history ------------------------------------------------------------- */
+
+/*
+ * History is the most-scanned screen and 27 identical raised black rectangles
+ * made it harder to read, not easier — each one spent ~40px of its height on
+ * chrome to carry one date. Collapsed rows are hairline-separated; only the
+ * open session becomes a raised card. The chevron alone was also the sole cue
+ * that a row was tappable, so rows now carry a real press state.
+ */
+.card.session {
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: none;
+  padding: 0.35rem 0;
+  gap: 0.35rem;
+}
+
+.card.session:active {
+  background: var(--surface-2);
+}
+
+.card.session.open {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 0.85rem;
+  gap: 0.6rem;
+}
+
+.session-detail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.session-detail li {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+  padding-top: 0.4rem;
+  font-size: 15px;
+  font-weight: var(--w-ui);
+}
+
+.session-detail strong {
+  font-weight: var(--w-shout);
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+/* A gym's name is the editable thing in its row, so it reads as a field rather
+   than a heading — but it still carries the row, hence the interface weight. */
+.gym-name {
+  flex: 1;
+  min-height: var(--tap);
+  font-weight: var(--w-shout);
+}
+
+/* --- muscle map ---------------------------------------------------------- */
+
+.muscle-map {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.body-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.5rem;
+  background: var(--surface-2);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.4rem;
+}
+
+.body {
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  display: block;
+}
+
+/* Head, hands, feet, shins: the figure, not the data. Recessive on purpose —
+   anything with the same weight as a muscle plate would read as trained. */
+.body-neutral {
+  fill: var(--surface);
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+}
+
+.body-muscle {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+
+/* Same sequential ramp as the consistency heatmap, so a shade means the same
+   thing in both places. Level 0 is the untrained state, not a pale step. */
+.body-muscle.heat-0 {
+  fill: var(--surface);
+  stroke: var(--hairline);
+}
+
+.body-muscle.heat-1 {
+  fill: color-mix(in srgb, var(--series-2) 22%, var(--surface));
+}
+
+.body-muscle.heat-2 {
+  fill: color-mix(in srgb, var(--series-2) 45%, var(--surface));
+}
+
+.body-muscle.heat-3 {
+  fill: color-mix(in srgb, var(--series-2) 70%, var(--surface));
+}
+
+.body-muscle.heat-4 {
+  fill: var(--series-2);
+}
+
+/*
+ * Stroke-only anatomy — clavicles and sternum in front, spine and gluteal cleft
+ * behind. Drawn over the plates, in the recessive figure colour: it has to be
+ * legible enough to tell the two views apart at a glance and quiet enough that it
+ * never competes with a shaded muscle.
+ */
+.body-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+/* Amber outline, matching the bar list — the lagging signal is a border, never
+   a hue swap, so it survives alongside the volume ramp. */
+.body-muscle.lagging {
+  stroke: var(--warn);
+  stroke-width: 3;
+}
+
+.body-muscle.picked {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.body-muscle:focus-visible {
+  outline: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* The calendar heatmap only defines levels 0-3, so borrowing its swatch left the
+   map legend's top step blank. Own ramp, same five steps as the figure. */
+.map-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink);
+}
+
+.map-heat-1 {
+  background: color-mix(in srgb, var(--series-2) 22%, var(--surface));
+}
+
+.map-heat-2 {
+  background: color-mix(in srgb, var(--series-2) 45%, var(--surface));
+}
+
+.map-heat-3 {
+  background: color-mix(in srgb, var(--series-2) 70%, var(--surface));
+}
+
+.map-heat-4 {
+  background: var(--series-2);
+}
+
+.body-view-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: var(--w-shout);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* The balance rows are the map's real control — a muscle region can't be a 44px
+   target, but a full-width row can. */
+.balance-row {
+  width: 100%;
+  min-height: var(--tap);
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.balance-row.picked .balance-name,
+.balance-row.picked .balance-value {
+  color: var(--accent-ink);
+}
+
+.balance-row.picked .balance-track {
+  border-color: var(--accent);
+  border-width: 2px;
+}

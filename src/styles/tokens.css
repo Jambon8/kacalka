@@ -1,0 +1,75 @@
+/*
+ * PLATE — a meet scoreboard in your pocket.
+ *
+ * Light only, deliberately. Plate's warm grey ground *is* the design; the same
+ * tokens inverted go flat, the way a dark-committed scheme does when forced to
+ * white. There is no dark block anywhere in this stylesheet.
+ *
+ * Every value here was checked against the surface it renders on: text ≥ 4.5:1,
+ * borders and chart marks ≥ 3:1, chart series through the palette validator
+ * (lightness band, chroma floor, CVD separation, contrast). `--hairline` is the
+ * documented exception — at 1.54:1 it is a row divider, never a control's edge;
+ * anything interactive gets `--border`.
+ */
+:root {
+  color-scheme: light;
+
+  /* --- ground -------------------------------------------------------- */
+  --bg: #dcdad3;
+  --surface: #fbfaf7;
+  --surface-2: #f2f0ea;
+  --ink: #0a0a0a;
+  --muted: #56544e;
+  /* Softer than the 2px structural border — set rows shouldn't shout. */
+  --hairline: #cfccc4;
+
+  /* --- accent: the 25 kg plate ---------------------------------------- */
+  --accent: #d42a1a;
+  --accent-ink: #a81e11;
+  --on-accent: #fbfaf7;
+
+  /* --- state ---------------------------------------------------------- */
+  --good: #1f6b2c;
+  /* One step darker than the chart's yellow: as a border it also has to clear
+     3:1 against the *nested* surface, where #bd8000 measured 2.95. */
+  --warn: #b07600;
+  --critical: #d42a1a;
+
+  /*
+   * Chart series: calibrated bumper plates — 25 red, 20 blue, 15 yellow,
+   * 10 green. The 15 kg yellow is a step darker than a real plate (#f0b400
+   * measured 1.79:1 and sat outside the lightness band); #bd8000 keeps the
+   * plate reading and clears every gate.
+   */
+  --series-1: #d42a1a;
+  --series-2: #1f4fbf;
+  --series-3: #b07600;
+  --series-4: #1f6b2c;
+  --series: var(--series-2);
+  --grid: #cfccc4;
+
+  /* --- shape ---------------------------------------------------------- */
+  --radius: 2px;
+  --border: 2px solid var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  /* Pressing moves the object onto the page and the shadow collapses. */
+  --press: translate(4px, 4px);
+  --tap: 44px;
+
+  /* --- type ----------------------------------------------------------- */
+  /*
+   * Oswald tops out at 700, so Plate's 900/600 ladder shifts down a step
+   * rather than faking a black weight: 700 shouts, 500 carries the interface,
+   * 400 carries prose (Oswald at 600 is punishing for full sentences, and the
+   * Coach screen is full of them).
+   */
+  --font: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --w-shout: 700;
+  --w-ui: 500;
+  --w-prose: 400;
+  --track-label: 0.14em;
+  --track-btn: 0.04em;
+
+  font-family: var(--font);
+  font-size: 16px;
+}

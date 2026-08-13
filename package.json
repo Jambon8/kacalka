@@ -1,0 +1,36 @@
+{
+  "name": "kacalka",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ui-check": "node scripts/ui-check.mjs",
+    "sample-data": "node scripts/build-backup.mjs sample-history.json",
+    "import-check": "node scripts/import-check.mjs",
+    "log-check": "node scripts/log-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/oswald": "^5.3.0",
+    "dexie": "^4.0.8",
+    "dexie-react-hooks": "^1.1.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.4",
+    "vitest": "^2.1.9"
+  },
+  "description": "Local-only gym tracker: log workouts, see progress, get told when you stall. No account, no server, no ads.",
+  "license": "MIT"
+}

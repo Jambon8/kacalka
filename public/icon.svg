@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kaçalka">
+  <rect width="512" height="512" fill="#fbfaf7"/>
+  <rect x="16" y="16" width="480" height="480" fill="none" stroke="#0a0a0a" stroke-width="24"/>
+  <!-- loaded bar: black sleeves, red 25s outermost -->
+  <g fill="#0a0a0a">
+    <rect x="152" y="150" width="40" height="212"/>
+    <rect x="320" y="150" width="40" height="212"/>
+    <rect x="192" y="232" width="128" height="48"/>
+  </g>
+  <g fill="#d42a1a">
+    <rect x="88" y="120" width="52" height="272"/>
+    <rect x="372" y="120" width="52" height="272"/>
+  </g>
+</svg>
